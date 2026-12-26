@@ -9,13 +9,15 @@ body:
       description: "Does this feature involve integration with another mod? If so specify the mod(s). Otherwise, leave this blank. / 此功能是否涉及与其他模组的集成？如果是，请指定模组名称。否则留空。"
       placeholder: "Example: Create Mod / 例如：Create Mod"
   - type: dropdown
-    id: mc-version
+    id: release-line
     attributes:
-      label: Minecraft Version / Minecraft 版本
-      description: The version of Minecraft you wish this feature was added for. / 您希望此功能添加到的 Minecraft 版本。
+      label: MixinSplice 版本线 / Release Line
       options:
-        - "Both"
-        - "26.1 NeoForge"
+        - "main"
+        - "0.x"
+        - "1.x"
+    validations:
+      required: true
   - type: textarea
     id: description
     attributes:
