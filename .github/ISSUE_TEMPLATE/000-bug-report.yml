@@ -18,6 +18,16 @@ body:
       options:
         - label: "I have checked that this occurs on the latest version. / 我已确认此问题在最新版本中出现。"
           required: true
+  - type: dropdown
+    id: release-line
+    attributes:
+      label: MixinSplice 版本线 / Release Line
+      options:
+        - "main"
+        - "0.x"
+        - "1.x"
+    validations:
+      required: true
   - type: input
     id: mixinsplice-version
     attributes:
@@ -26,13 +36,12 @@ body:
       placeholder: "Example: v2.3.4 / 例如：v2.3.4"
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: mc-version
     attributes:
       label: Minecraft Version / Minecraft 版本
-      description: The version of Minecraft you were using when this bug was encountered. If you do not know where to find this, it is in the bottom left of the main menu. Any version not listed is not supported. / 遇到此错误时使用的 Minecraft 版本。如果不知道如何查找，它位于主菜单的左下角。未列出的任何版本均不受支持。
-      options:
-        - "1.21 NeoForge"
+      description: Enter the Minecraft version and loader used when the bug occurred. / 请填写遇到错误时使用的 Minecraft 版本和加载器。
+      placeholder: "Example / 例如：26.1 NeoForge"
     validations:
       required: true
   - type: dropdown

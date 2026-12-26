@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Conditional(require = @ConditionSpec(value = "minecraft", versions = { ">=1.22", "1.21.x" }))
+@Conditional(require = @ConditionSpec(value = "minecraft", versions = { ">=26.2", "26.1.x" }))
 @CancelMixins("com.modularmc.mixinsplice.gametest.mixins.CancelledMixin")
 @AdjustInjection(mixin = "com.modularmc.mixinsplice.gametest.mixins.AdjustedMixin", handler = "changeAdjusted", method = "originalValue")
 @AdjustInjection(mixin = "com.modularmc.mixinsplice.gametest.mixins.AdjustedMixin",

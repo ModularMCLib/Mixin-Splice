@@ -4,9 +4,8 @@ apply plugin: 'maven-publish'
 
 boolean isCommon = project.path == ':core'
 boolean isFabric = project.path == ':loader:fabric'
-def platformArchive = isFabric ? 'remapJar' : 'jarJar'
-def binaryArchive = tasks.named(isCommon ? 'jar' : platformArchive, Jar)
-def sourceArchive = tasks.named(isFabric ? 'remapSourcesJar' : 'sourcesJar', Jar)
+def binaryArchive = tasks.named(isCommon || isFabric ? 'jar' : 'jarJar', Jar)
+def sourceArchive = tasks.named('sourcesJar', Jar)
 
 publishing {
     publications {

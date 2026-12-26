@@ -19,7 +19,7 @@
 
 | 分支 / Branch | 测试基线 / Tested Minecraft | Java | CI | 最新 Maven / Latest Maven | 下载 / Download |
 | --- | --- | --- | --- | --- | --- |
-| [`main`](https://github.com/ModularMCLib/MixinSplice/tree/main) | `1.21.1` | `21` | [![CI (main)](https://img.shields.io/github/actions/workflow/status/ModularMCLib/MixinSplice/auto-build.yml?branch=main&style=flat-square)](https://github.com/ModularMCLib/MixinSplice/actions/workflows/auto-build.yml?query=branch%3Amain) | [![Latest Maven version](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.fury.io%2Fmodularmclib%2Fcom%2Fmodularmclib%2Fmixinsplice%2Fmixinsplice-common%2Fmaven-metadata.xml&style=flat-square)](https://maven.fury.io/modularmclib/com/modularmclib/mixinsplice/mixinsplice-common/maven-metadata.xml) | [开发快照 / Snapshot](https://github.com/ModularMCLib/MixinSplice/releases/tag/latest-main) |
+| [`main`](https://github.com/ModularMCLib/MixinSplice/tree/main) | `26.1` | `25` | [![CI (main)](https://img.shields.io/github/actions/workflow/status/ModularMCLib/MixinSplice/auto-build.yml?branch=main&style=flat-square)](https://github.com/ModularMCLib/MixinSplice/actions/workflows/auto-build.yml?query=branch%3Amain) | [![Latest Maven version](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.fury.io%2Fmodularmclib%2Fcom%2Fmodularmclib%2Fmixinsplice%2Fmixinsplice-common%2Fmaven-metadata.xml&style=flat-square)](https://maven.fury.io/modularmclib/com/modularmclib/mixinsplice/mixinsplice-common/maven-metadata.xml) | [开发快照 / Snapshot](https://github.com/ModularMCLib/MixinSplice/releases/tag/latest-main) |
 
 Maven 徽章显示 [ModularMCLib Maven](https://maven.fury.io/modularmclib/) 上共享库的最新版本。平台制品使用相同版本号。
 
@@ -78,15 +78,15 @@ dependencies {
 
 | Loader | 元数据声明的 Minecraft 下限 | Loader 版本要求 |
 | --- | --- | --- |
-| Fabric | 1.21 | Fabric Loader 0.16.0 及以上 |
-| Forge | 1.21 | Forge 51.0.33 至 61.x |
-| NeoForge | 1.21 | NeoForge 21.1.26 及以上 |
+| Fabric | 26.1 | Fabric Loader 0.18.4 及以上 |
+| Forge | 26.1 | Forge 62.0.0 及以上 |
+| NeoForge | 26.1 | NeoForge 26.1.0.1-beta 及以上 |
 
-三个发行包以 Java 21 和 Mixin 0.8.7 为基线。Minecraft 1.21 对应的 NeoForge 21.0 系列最高到 21.0.167，内置 Mixin 0.8.6。满足 Mixin 要求的首个 NeoForge 版本是 21.1.26，对应 Minecraft 1.21.1。Forge 62 对应 Minecraft 26.1，Mod 列表查询接口从该版本起改动。三平台的运行测试以 Minecraft 1.21.1 为基线。
+本分支以 Minecraft 26.1 运行三平台测试，发行包要求 Java 25 和 Mixin 0.8.7。更高版本的 Minecraft 取决于对应加载器的支持范围。
 
 ### 构建
 
-用 Java 21 运行 Gradle Wrapper。通过环境变量 `GRADLE_USER_HOME` 指定 Gradle 缓存目录。Fabric 用 Loom 的 `remapJar` 打包，Forge 用 Forge JarJar，NeoForge 用 NeoGradle 的 `jarJar`。
+用 Java 25 运行 Gradle Wrapper。通过环境变量 `GRADLE_USER_HOME` 指定 Gradle 缓存目录。Fabric 用 Loom 的 `jar` 打包，Forge 用 Forge JarJar，NeoForge 用 NeoGradle 的 `jarJar`。
 
 ```powershell
 .\gradlew.bat build
@@ -153,15 +153,15 @@ For annotation scope, execution order, and limitations, see the [architecture do
 
 | Loader | Minimum Minecraft version in metadata | Loader requirement |
 | --- | --- | --- |
-| Fabric | 1.21 | Fabric Loader 0.16.0 or newer |
-| Forge | 1.21 | Forge 51.0.33 through 61.x |
-| NeoForge | 1.21 | NeoForge 21.1.26 or newer |
+| Fabric | 26.1 | Fabric Loader 0.18.4 or newer |
+| Forge | 26.1 | Forge 62.0.0 or newer |
+| NeoForge | 26.1 | NeoForge 26.1.0.1-beta or newer |
 
-All three distributions target Java 21 and Mixin 0.8.7. NeoForge 21.0 for Minecraft 1.21 ends at 21.0.167, which bundles Mixin 0.8.6. NeoForge 21.1.26 for Minecraft 1.21.1 is the first release that meets the Mixin requirement. Forge 62 targets Minecraft 26.1 and changes the mod-list API. Runtime tests on all three platforms use Minecraft 1.21.1.
+This branch runs runtime tests on Minecraft 26.1 across all three platforms. The distributions require Java 25 and Mixin 0.8.7. Support for newer Minecraft versions depends on the respective loader.
 
 ### Build
 
-Use Java 21 to run the Gradle Wrapper. Set `GRADLE_USER_HOME` to select the Gradle cache directory. Fabric builds with Loom's `remapJar`, Forge with Forge JarJar, and NeoForge with NeoGradle's `jarJar` task.
+Use Java 25 to run the Gradle Wrapper. Set `GRADLE_USER_HOME` to select the Gradle cache directory. Fabric builds with Loom's `jar` task, Forge with Forge JarJar, and NeoForge with NeoGradle's `jarJar` task.
 
 ```powershell
 .\gradlew.bat build

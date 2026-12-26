@@ -27,26 +27,24 @@ repositories {
 dependencies {
     compileOnly project(':core')
     compileOnly(libs.forge.loader)
-    compileOnly(libs.forge.core)
     compileOnly(libs.forge.securemodules)
     compileOnly(libs.maven.artifact)
     compileOnly(libs.jspecify)
-    testImplementation minecraft.dependency("net.minecraftforge:forge:${libs.versions.minecraft.get()}-${libs.versions.forgeTestLoader.get()}")
+    testImplementation minecraft.dependency("net.minecraftforge:forge:${libs.versions.forgeLoader.get()}")
 }
 
 minecraft {
-    mappings channel: 'official', version: libs.versions.minecraft.get()
     runs.register('gameTestServer') {
         workingDir = layout.buildDirectory.dir('run/gameTestServer')
-        systemProperty 'forge.enabledGameTestNamespaces', mod_id
+        args '--tests', "${mod_id}:*"
         systemProperty 'mixin.debug.strict.targets', 'true'
     }
 }
 
 ext.platformMetadata = [
-        loader_version_range    : '[51,)',
-        platform_version_range  : "[${libs.versions.forgeLoaderMinimum.get()},62)",
-        minecraft_version_range : '[1.21,)'
+        loader_version_range    : '[62,)',
+        platform_version_range  : "[${libs.versions.forgeLoaderMinimum.get()},)",
+        minecraft_version_range : "[${libs.versions.minecraft.get()},)"
 ]
 
 apply from: "$rootDir/gradle/scripts/resources.gradle"

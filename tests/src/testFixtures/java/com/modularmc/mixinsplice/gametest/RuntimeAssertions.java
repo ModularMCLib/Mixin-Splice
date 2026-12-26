@@ -20,7 +20,7 @@ public final class RuntimeAssertions {
         assertTrue(target.optionalValue() == 17, "类条件应保留存在的目标");
         var queries = ConditionQueries.get();
         String version = queries.modVersion("minecraft").orElseThrow();
-        assertTrue(queries.matchesVersion(version, "1.21.x"), "应能使用当前平台的版本谓词查询");
+        assertTrue(queries.matchesVersion(version, "26.1.x"), "应能使用当前平台的版本谓词查询");
         String mixin = "com.modularmc.mixinsplice.gametest.mixins.OptionalTargetMixin";
         assertTrue(queries.check(TransformationTarget.class.getName(), mixin).allowed(), "主动查询应允许存在的目标");
         assertTrue(!queries.shouldApply("example.missing.ConditionalTarget", mixin,
