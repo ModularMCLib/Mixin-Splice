@@ -3,35 +3,28 @@ package com.modularmc.mixinsplice.gametest;
 import com.modularmc.mixinsplice.gametest.target.ExtrasScopeTarget;
 import com.modularmc.mixinsplice.gametest.target.ExtrasScopeTarget.Child;
 
-import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
-@GameTestHolder("mixinsplice")
-@PrefixGameTestTemplate(false)
+@Mod("mixinsplice")
 public final class TransformationGameTest {
 
-    @GameTest(template = "empty")
-    public static void appliesOnlySelectedMixinsAndAdjustsHandlers(GameTestHelper helper) {
-        RuntimeAssertions.appliesOnlySelectedMixinsAndAdjustsHandlers();
+    public TransformationGameTest(IEventBus modBus) {
+        var functions = DeferredRegister.create(Registries.TEST_FUNCTION, "mixinsplice");
+        functions.register("runtime_transformations", () -> TransformationGameTest::verifyRuntimeTransformations);
+        functions.register("mixin_extras", () -> TransformationGameTest::verifyMixinExtras);
+        functions.register(modBus);
+    }
+
+    private static void verifyRuntimeTransformations(GameTestHelper helper) {
+        RuntimeAssertions.verify();
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
-    public static void expandsBypassingOverridesAndInterfaceTargets(GameTestHelper helper) {
-        RuntimeAssertions.expandsBypassingOverridesAndInterfaceTargets();
-        helper.succeed();
-    }
-
-    @GameTest(template = "empty")
-    public static void selectsAndExpandsPluginMixins(GameTestHelper helper) {
-        RuntimeAssertions.selectsAndExpandsPluginMixins();
-        helper.succeed();
-    }
-
-    @GameTest(template = "empty")
-    public static void expandsMixinExtrasWithMissingInjectionPoints(GameTestHelper helper) {
+    private static void verifyMixinExtras(GameTestHelper helper) {
         var parent = new ExtrasScopeTarget();
         var child = new Child();
         helper.assertTrue(parent.value() == 12 && parent.onlyParent() == 13 && parent.guard() == 9, "声明类应应用两种注入器");

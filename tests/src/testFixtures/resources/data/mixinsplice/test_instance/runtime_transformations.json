@@ -1,0 +1,7 @@
+{
+	"type": "minecraft:function",
+	"function": "mixinsplice:runtime_transformations",
+	"environment": "minecraft:default",
+	"structure": "mixinsplice:empty",
+	"max_ticks": 100
+}

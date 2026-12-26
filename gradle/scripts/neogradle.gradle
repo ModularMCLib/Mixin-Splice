@@ -1,8 +1,5 @@
-subsystems {
-    parchment {
-        minecraftVersion = libs.versions.minecraft.get()
-        mappingsVersion = libs.versions.parchment.get()
-    }
+minecraft {
+    modIdentifier = mod_id
 }
 
 configurations {
@@ -18,7 +15,6 @@ dependencies {
 runs {
     configureEach {
         workingDirectory project.layout.projectDirectory.dir('run').dir(name)
-        modSources.add(mod_id, sourceSets.main)
         modSources.primary(sourceSets.main)
         jvmArgument "-ea:${maven_group}..."
         systemProperty 'forge.logging.console.level', 'info'
@@ -29,8 +25,8 @@ runs {
         argument '--nogui'
     }
     gameTestServer {
-        modSources.add(mod_id, sourceSets.test)
-        systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        modSources.add(sourceSets.test)
+        arguments.addAll '--tests', "${mod_id}:*"
         arguments.addAll '--mixin.config', 'mixinsplice.gametest.mixins.json', '--mixin.config', 'mixinsplice.plugin.gametest.mixins.json',
                 '--mixin.config', 'mixinsplice.extras.gametest.mixins.json'
     }

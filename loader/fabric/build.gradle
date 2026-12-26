@@ -10,8 +10,7 @@ description = 'Fabric 平台接入与发行'
 
 dependencies {
     minecraft(libs.minecraft)
-    mappings loom.officialMojangMappings()
-    modImplementation(libs.fabricLoader)
+    implementation(libs.fabricLoader)
     compileOnly project(':core')
 }
 
@@ -21,7 +20,7 @@ loom {
 
 ext.platformMetadata = [
         platform_version_range  : ">=${libs.versions.fabricLoaderMinimum.get()}",
-        minecraft_version_range : '>=1.21'
+        minecraft_version_range : ">=${libs.versions.minecraft.get()}"
 ]
 
 apply from: "$rootDir/gradle/scripts/resources.gradle"
@@ -32,7 +31,7 @@ apply from: "$rootDir/gradle/scripts/runtime-tests.gradle"
 tasks.register('runGameTestServer', ServerProductionRunTask) {
     runDir = layout.buildDirectory.dir('run/gameTestServer')
     loaderVersion = libs.versions.fabricLoader.get()
-    mods.setFrom(tasks.named('remapJar', Jar).flatMap { it.archiveFile },
+    mods.setFrom(tasks.named('jar', Jar).flatMap { it.archiveFile },
             tasks.named('testModJar', Jar).flatMap { it.archiveFile })
     programArgs.set(['--initSettings'])
     jvmArgs.add('-Dmixin.debug.strict.targets=true')
