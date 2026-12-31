@@ -19,11 +19,11 @@
 
 | 分支 / Branch | 测试基线 / Tested Minecraft | Java | CI | 最新 Maven / Latest Maven | 下载 / Download |
 | --- | --- | --- | --- | --- | --- |
-| [`main`](https://github.com/ModularMCLib/MixinSplice/tree/main) | `1.21.1` | `21` | [![CI (main)](https://img.shields.io/github/actions/workflow/status/ModularMCLib/MixinSplice/auto-build.yml?branch=main&style=flat-square)](https://github.com/ModularMCLib/MixinSplice/actions/workflows/auto-build.yml?query=branch%3Amain) | [![Latest Maven version](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.fury.io%2Fmodularmclib%2Fcom%2Fmodularmclib%2Fmixinsplice%2Fmixinsplice-common%2Fmaven-metadata.xml&style=flat-square)](https://maven.fury.io/modularmclib/com/modularmclib/mixinsplice/mixinsplice-common/maven-metadata.xml) | [开发快照 / Snapshot](https://github.com/ModularMCLib/MixinSplice/releases/tag/latest-main) |
+| [`main`](https://github.com/ModularMCLib/MixinSplice/tree/main) | `1.21.1` | `21` | [![CI (main)](https://img.shields.io/github/actions/workflow/status/ModularMCLib/MixinSplice/auto-build.yml?branch=main&style=flat-square)](https://github.com/ModularMCLib/MixinSplice/actions/workflows/auto-build.yml?query=branch%3Amain) | [![Latest Maven version](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fnexus.jsdu.cn%2Fsnapshots%2Fcom%2Fmodularmc%2Fmixinsplice%2Fmixinsplice-common%2Fmaven-metadata.xml&style=flat-square)](https://nexus.jsdu.cn/snapshots/com/modularmc/mixinsplice/mixinsplice-common/maven-metadata.xml) | [开发快照 / Snapshot](https://github.com/ModularMCLib/MixinSplice/releases/tag/latest-main) |
 
-Maven 徽章显示 [ModularMCLib Maven](https://maven.fury.io/modularmclib/) 上共享库的最新版本。平台制品使用相同版本号。
+Maven 徽章显示 [JSDU Maven 仓库](https://nexus.jsdu.cn/snapshots/) 中共享库的最新版本。各平台制品与共享库使用相同的版本号。正式版和开发快照共用此仓库，快照版本号以 `-SNAPSHOT` 结尾。
 
-The Maven badge shows the latest common library version in [ModularMCLib Maven](https://maven.fury.io/modularmclib/). The platform artifacts use the same version.
+The Maven badge shows the latest common library version in the [JSDU Maven repository](https://nexus.jsdu.cn/snapshots/). All platform artifacts use the same version. The repository hosts both releases and development snapshots. Snapshot versions end in `-SNAPSHOT`.
 
 ## 简体中文
 
@@ -56,6 +56,13 @@ abstract class CompatibilityMixin {}
 Maven 分组为 `com.modularmc.mixinsplice`。编译时使用 `mixinsplice-common`。使用 Mixin 注解处理器为 `@TargetHandler` 生成 Refmap 时，再把同一个制品加入 `annotationProcessor`。其中的 javac 插件会在 Mixin 注解处理开始前注册 Handler 选择器，并沿用项目的 Mixin 映射配置。
 
 ```groovy
+repositories {
+    maven {
+        url = "https://nexus.jsdu.cn/snapshots/"
+        content { includeGroup("com.modularmc.mixinsplice") }
+    }
+}
+
 dependencies {
     compileOnly "com.modularmc.mixinsplice:mixinsplice-common:${mixinsplice_version}"
     annotationProcessor "com.modularmc.mixinsplice:mixinsplice-common:${mixinsplice_version}"
@@ -131,6 +138,13 @@ abstract class CompatibilityMixin {}
 The Maven group is `com.modularmc.mixinsplice`. Use `mixinsplice-common` for compilation. If you use the Mixin annotation processor to generate a Refmap for `@TargetHandler`, also add the same artifact to `annotationProcessor`. Its javac plugin registers the handler selector before Mixin annotation processing and uses your project's existing Mixin mappings.
 
 ```groovy
+repositories {
+    maven {
+        url = "https://nexus.jsdu.cn/snapshots/"
+        content { includeGroup("com.modularmc.mixinsplice") }
+    }
+}
+
 dependencies {
     compileOnly "com.modularmc.mixinsplice:mixinsplice-common:${mixinsplice_version}"
     annotationProcessor "com.modularmc.mixinsplice:mixinsplice-common:${mixinsplice_version}"
